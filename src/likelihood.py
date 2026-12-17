@@ -12,9 +12,9 @@ def negloglike(params):
     Om, Ol, Ok = params
     Or = 1 - Om - Ol - Ok
     
-    # Negativer Strahlungsanteil ist physikalisch nicht sinnvoll
+    #Negativer Strahlungsanteil ist physikalisch nicht sinnvoll
     if Or < 0:
-        return np.inf
+       return np.inf
 
     try:
         mu_model = mu_array(

@@ -5,8 +5,8 @@ from best_fit import find_best_fit
 from scipy.optimize import minimize
 
 N_Samples = 100000
-Burn_in = 5000
-Output_file = "results/mcmc_samples.txt"
+Burn_in = 10000
+Output_file = "results/mcmc_samples_bigz.txt"
 
 def transformed_to_physical_params(params):
     Om, Ol, eta = params

@@ -7,13 +7,13 @@ from read_supernova_data import load_supernova_data
 data = load_supernova_data("data/Supernovadaten.txt")
 
 # Spalten aufteilen
-z = [row[1] for row in data]
-mu = [row[2] for row in data]
-sigma_mu = [row[3] for row in data]
+z = [row[0] for row in data]
+mu = [row[1] for row in data]
+sigma_mu = [row[2] for row in data]
 
 
 # Hubble-Diagramm
-plt.figure(figsize=(9,16))
+plt.figure(figsize=(9,9))
 
 plt.errorbar(
     z,
@@ -27,7 +27,7 @@ plt.errorbar(
 
 plt.xlabel("Rotverschiebung z")
 plt.ylabel("Distanzmodul µ")
-plt.title("Supernova-Hubble-Diagramm")
+plt.title("Hubble-Diagramm der Supernovadaten")
 
 plt.grid(True, alpha=0.3)
 plt.tight_layout()

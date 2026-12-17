@@ -25,10 +25,11 @@ def load_supernova_data(filename):
         #name = columns[0]
         z = float(columns[1])
         mu = float(columns[2])
-        sigma_stat = float(columns[3])
-        sigma_syst = float(columns[4])
+        sigma = float(columns[3])
+        mass_prob = float(columns[4])
         
-        data.append([z, mu, sigma_stat, sigma_syst])
+        if z > 0.4:
+            data.append([z, mu, sigma, mass_prob])
     
     return data
 

@@ -1,0 +1,44 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+Om = 0.2761
+Or = 0.00005
+Ol = 0.7205
+Ok = 1 - Om - Or - Ol
+
+def plot_scale_factor(Om, Or, Ok, H0=70.0, a_min=1e-8, n=20000):
+	"""Plot a(t). Densities are today's dimensionless parameters; H0 is km/s/Mpc.
+
+	The cosmological-constant density is inferred from closure, and the time
+	axis is in Gyr measured from the Big Bang.
+	"""
+	if not 0 < a_min < 1 or n < 2 or H0 <= 0:
+		raise ValueError("Require 0 < a_min < 1, n >= 2, and H0 > 0.")
+
+	Ol = 1.0 - Om - Or - Ok
+	a = np.geomspace(a_min, 1.0, n)
+	e2 = Om / a**3 + Or / a**4 + Ok / a**2 + Ol
+	if np.any(e2 <= 0):
+		raise ValueError("Friedmann equation gives H^2 <= 0 in this range.")
+
+	# H0 conversion: (km/s/Mpc) -> Gyr^-1; dt/da = 1 / (a H(a)).
+	h0_gyr = H0 * 1.022712165e-3
+	integrand = 1.0 / (a * h0_gyr * np.sqrt(e2))
+	time_gyr = np.zeros_like(a)
+	time_gyr[1:] = np.cumsum(0.5 * (integrand[1:] + integrand[:-1]) * np.diff(a))
+
+	return time_gyr, a
+
+
+if __name__ == "__main__":
+    # Beispiel: Om=0.3, Or=0, Ok=0 (flaches Modell).
+    time_gyr, a = plot_scale_factor(Om, Or, Ok)
+    print(f"Alter des Universums: {time_gyr[-1]:.3f} Gyr")    
+    plt.plot(time_gyr, a)
+    plt.plot(13.769, 1.0, "ro")
+    plt.xlabel("Kosmische Zeit seit dem Urknall [Gyr]")
+    plt.ylabel("Skalenfaktor $a(t)$")
+    plt.title("Skalenfaktor aus der Friedmann-Gleichung")
+    plt.grid(True, alpha=0.3)
+    plt.tight_layout()
+    plt.show()
